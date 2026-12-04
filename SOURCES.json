@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
-  "datasetVersion": "0.1.1",
-  "preparedOn": "2026-10-13",
+  "datasetVersion": "0.2.0",
+  "preparedOn": "2026-12-04",
   "base": {
     "name": "ECDICT",
     "repository": "https://github.com/skywind3000/ECDICT",
@@ -66,6 +66,13 @@
       "uniqueUrls": 255285,
       "scope": "Available entry-numbered source files from terminal-review groups; excludes other historical stages and supplemental evidence files",
       "caveat": "Candidate links can come from shared searches, be irrelevant, or no longer resolve. Not a one-to-one word/sense evidence or license mapping.",
+      "rawPageTextIncluded": false
+    },
+    "senseReview": {
+      "file": "attribution/sense-review-v0.2.0.jsonl.gz",
+      "records": 377,
+      "uniqueUrls": 346,
+      "scope": "Public reference URLs recorded in batch verification source notes and word-level revision rationales for v0.2.0. A null topic identifies a batch-level link.",
       "rawPageTextIncluded": false
     }
   },

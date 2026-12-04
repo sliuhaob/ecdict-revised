@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "previousVersion": "0.1.1",
+  "releasedOn": "2026-12-04",
+  "previousDatabaseSha256": "eb14ac57a49824cca96764f98a565cd8b6b63c2d4b1f5ebbe73b822467f72a21",
+  "currentDatabaseSha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
+  "entries": 758497,
+  "translationsChanged": 45158,
+  "phoneticsChanged": 0,
+  "entryKeysChanged": 0,
+  "aliasesChanged": 0,
+  "aliases": 57647,
+  "schemaChanged": false,
+  "batchesScreened": 76,
+  "netTranslationsAfterBatch76": 45154,
+  "postReviewTouchedHeadwords": 11,
+  "differenceFile": "changes/translations-vs-v0.1.1.jsonl.gz"
+}

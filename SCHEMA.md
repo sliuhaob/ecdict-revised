@@ -69,11 +69,13 @@ UTF-8，无 BOM，逗号分隔，CRLF 记录分隔。数据字段用双引号包
 | `summary.json` | 原版对比统计、哈希和匹配规则 |
 | `history/aliases-vs-2026-09-13.jsonl.gz` | 相对本地中间版本的词形映射变化，供历史参考 |
 | `aliases-vs-v0.1.0.jsonl.gz` | v0.1.1 相对 v0.1.0 的 1,300 条映射变化 |
-| `v0.1.1.json` | 本次词形整理的统计与版本对照 |
+| `v0.1.1.json` | v0.1.1 词形整理的统计与版本对照 |
+| `translations-vs-v0.1.1.jsonl.gz` | v0.2.0 相对 v0.1.1 的逐词释义对照，字段为 `word`、`before` 和 `after`，后两项为释义原文 |
+| `v0.2.0.json` | 本轮分义修订的条数、范围和两个版本的数据库哈希 |
 
 词条记录含 `word`（匹配键）、`before` 和 `after`，前后对象保留原始三个字段。新增的 `before`、未保留条目的 `after` 为 null。映射记录使用 `alias,before,after`。
 
-`history/aliases-vs-2026-09-13.jsonl.gz` 记录截至 v0.1.0 的历史变化；本次变化见 `aliases-vs-v0.1.0.jsonl.gz`。
+`history/aliases-vs-2026-09-13.jsonl.gz` 记录截至 v0.1.0 的历史变化；v0.1.1 的映射变化见 `aliases-vs-v0.1.0.jsonl.gz`。
 
 原版词头以 `word.trim().toLowerCase()` 生成匹配键，再按 SQLite NOCASE 对接；释义与音标两侧以 `String.trim()` 区分内容和格式变化。归一化后词头冲突时，比较脚本报错。
 

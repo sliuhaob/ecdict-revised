@@ -1,17 +1,15 @@
-# ECDICT Revised v0.1.1
+# ECDICT Revised v0.2.0
 
-动词词形映射更新，2026-10-13。
+2026-12-04 发布。按词头顺序完成 76 批筛查，重点复核容易混写的义项、短语和词形。完成顺序筛查后，结合应用的动词原形查询复查了 11 个词头，包括 discard、thong、bedsit 及相关词形。
 
-- 新增 1,213 条词形映射、纠正 87 条旧映射，总计 57,647 条。
-- 修正 `atoned`、`atoning` 的原形映射，均指向 `atone`。
-- 新增 `data/verb-inflections.json`，包含 17,436 个动词词形的原形与类型，供应用实现原词形/动词原形切换。
-- 758,497 条词条的音标、中文释义及 SQLite 表结构保持原样。
-- 提供完整 SQLite、CSV、映射差异、来源署名和 SHA-256 校验和。
+- 相对 v0.1.1，45,158 个词头的中文释义有更新。全库收录 758,497 个词头、57,647 条词形映射。
+- `walkthrough` 分列游戏攻略、操作演示、实地走查和排演。`wound` 标明表示伤口与表示缠绕、上发条时的读音和用法。
+- 附逐词新旧释义、相对固定 ECDICT 原版的差异、查证来源索引和文件校验和。
 
-下载 `ecdict-revised-v0.1.1.zip`，解压后使用 Node.js 24+ 校验：
+下载 `ecdict-revised-v0.2.0.zip` 即可获得完整 SQLite、两个 CSV 及配套动词词形文件。解压后可用 Node.js 24+ 校验所有文件。
 
 ```sh
 node scripts/verify.cjs data/ecdict.sqlite --checksums SHA256SUMS
 ```
 
-使用说明见 [README](https://github.com/sliuhaob/ecdict-revised#readme)。基础 ECDICT 内容与脚本采用 MIT，新增修订采用 CC BY-SA 4.0。
+[使用说明](https://github.com/sliuhaob/ecdict-revised/blob/v0.2.0/README.md) · [修订及来源署名](https://github.com/sliuhaob/ecdict-revised/blob/v0.2.0/ATTRIBUTION.md)。基础 ECDICT 内容和脚本采用 MIT，新增中文修订采用 CC BY-SA 4.0。

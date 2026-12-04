@@ -1,8 +1,8 @@
 {
   "dataset": "ECDICT Revised",
-  "version": "0.1.1",
-  "contentThrough": "2026-10-13",
-  "preparedOn": "2026-10-13",
+  "version": "0.2.0",
+  "contentThrough": "2026-12-04",
+  "preparedOn": "2026-12-04",
   "origin": {
     "repository": "https://github.com/skywind3000/ECDICT",
     "comparisonGitCommit": "82c9872576b23118d7c42e920c11beb77f510ae2",
@@ -30,12 +30,12 @@
   },
   "release": {
     "file": "data/ecdict.sqlite",
-    "sha256": "eb14ac57a49824cca96764f98a565cd8b6b63c2d4b1f5ebbe73b822467f72a21",
-    "bytes": 52965376,
+    "sha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
+    "bytes": 53665792,
     "tables": {
       "entries": {
         "rows": 758497,
-        "logicalSha256": "1e192e80a8e3e2e92694e6f463d49b0d62b99d96ab742936fafd794684cb30f0"
+        "logicalSha256": "6fe9a88d61cc5720c3b0b52deb5943dc7b02cb3cd06a8c181ab4500f5dbafbad"
       },
       "aliases": {
         "rows": 57647,
@@ -49,11 +49,11 @@
     "commonEntries": 745030,
     "added": 13467,
     "absentFromCurrent": 25581,
-    "contentRevised": 68593,
-    "translationRevised": 68593,
+    "contentRevised": 111535,
+    "translationRevised": 111535,
     "phoneticRevised": 0,
-    "formattingOnly": 124595,
-    "byteIdenticalCommonEntries": 551842,
+    "formattingOnly": 114209,
+    "byteIdenticalCommonEntries": 519286,
     "netEntries": -12114
   },
   "comparisonRules": {
@@ -96,7 +96,7 @@
     "aliasDifferenceThroughVersion": "0.1.0"
   },
   "comparisonLimitation": "Text-level net differences in the retained three entry fields, not a certification of correct senses or an audit of omitted upstream fields. Absence includes historical import scope differences.",
-  "entryMeaningsThrough": "2026-10-07",
+  "entryMeaningsThrough": "2026-12-04",
   "verbInflections": {
     "file": "data/verb-inflections.json",
     "sha256": "5bc7679318280f0794568cfa1ad9f51dbd8fcdf280a1bb06dc093120fd1520ea",
@@ -107,5 +107,5 @@
     "multipleLemmas": 59,
     "valid": true
   },
-  "currentVersionChange": "changes/v0.1.1.json"
+  "currentVersionChange": "changes/v0.2.0.json"
 }

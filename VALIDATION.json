@@ -1,15 +1,15 @@
 {
-  "datasetVersion": "0.1.1",
-  "preparedOn": "2026-10-13",
+  "datasetVersion": "0.2.0",
+  "preparedOn": "2026-12-04",
   "runtime": {
     "node": "v26.2.0"
   },
   "database": {
-    "sha256": "eb14ac57a49824cca96764f98a565cd8b6b63c2d4b1f5ebbe73b822467f72a21",
+    "sha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
     "tables": {
       "entries": {
         "rows": 758497,
-        "logicalSha256": "1e192e80a8e3e2e92694e6f463d49b0d62b99d96ab742936fafd794684cb30f0"
+        "logicalSha256": "6fe9a88d61cc5720c3b0b52deb5943dc7b02cb3cd06a8c181ab4500f5dbafbad"
       },
       "aliases": {
         "rows": 57647,
@@ -25,65 +25,31 @@
     "valid": true
   },
   "csvRoundTrip": {
-    "passed": true,
-    "entriesCompared": 758497,
-    "aliasesCompared": 57647,
     "logicalContentEqual": true,
-    "databaseFileByteIdentityRequired": false
+    "entriesCompared": 758497,
+    "aliasesCompared": 57647
   },
   "scriptTests": {
+    "command": "node --test scripts/test.cjs",
     "passed": true,
-    "cases": [
-      "CSV quoting, comma, CR/LF, Unicode, literal separators, long fields",
-      "Refuse overwrite",
-      "Reject malformed CSV and duplicate NOCASE keys",
-      "Reject blank translations, orphan aliases and unsafe checksum paths",
-      "Pinned-CSV comparison: distinguish content edits, formatting-only changes, additions and absences",
-      "Verb form types, lemma existence and primary alias consistency"
-    ],
     "testCases": 5
   },
-  "originalInputsUnchanged": true,
-  "privatePathScan": {
-    "passed": true,
-    "scope": "All public files including decompressed gzip records; Windows user-path and credential-pattern checks"
-  },
-  "differences": {
-    "sourceEntries": 770611,
-    "currentEntries": 758497,
-    "commonEntries": 745030,
-    "added": 13467,
-    "absentFromCurrent": 25581,
-    "contentRevised": 68593,
-    "translationRevised": 68593,
-    "phoneticRevised": 0,
-    "formattingOnly": 124595,
-    "byteIdenticalCommonEntries": 551842,
-    "netEntries": -12114
-  },
-  "semanticAccuracyCertified": false,
-  "allSensesCompleteCertified": false,
-  "independentRightsClearanceCertified": false,
-  "primaryComparison": "pinned-official-ecdict.csv",
   "upstreamComparison": {
-    "passed": true,
-    "gitBlobVerified": true,
     "sourceCsvSha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf",
-    "lineage": {
-      "snapshot": "before-first-recorded-meaning-revision",
-      "sha256": "9be9d96824be4d2c9b024b6197b7e8f5d37a028fe15d0195826b4ab2394592e7",
-      "entries": 757041,
-      "snapshotKeysAbsentFromUpstream": 0,
-      "sharedContentDifferencesIgnoringOuterWhitespace": 0,
-      "upstreamAbsentFromSnapshot": 13570,
-      "upstreamAbsentFromBothSnapshotAndCurrent": 13483,
-      "upstreamInSnapshotButAbsentFromCurrent": 12098
-    },
-    "contentRecords": 82060,
-    "formattingRecords": 124595,
-    "absenceRecords": 25581,
-    "check": "All before fields match pinned upstream; all after fields match current database; classification totals reconcile",
-    "currentVersionCheck": "Entry logical hash and exported entries.csv bytes equal v0.1.0; original entry comparison records remain valid"
+    "sourceGitBlobVerified": true,
+    "counts": {
+      "sourceEntries": 770611,
+      "currentEntries": 758497,
+      "commonEntries": 745030,
+      "added": 13467,
+      "absentFromCurrent": 25581,
+      "contentRevised": 111535,
+      "translationRevised": 111535,
+      "phoneticRevised": 0,
+      "formattingOnly": 114209,
+      "byteIdenticalCommonEntries": 519286,
+      "netEntries": -12114
+    }
   },
   "verbInflections": {
     "file": "verb-inflections.json",
@@ -96,32 +62,22 @@
     "valid": true
   },
   "versionComparison": {
-    "version": "0.1.1",
-    "previousVersion": "0.1.0",
-    "releasedOn": "2026-10-13",
-    "previousDatabaseSha256": "d1472880962d742b832f302cc0a4b50782ac2210f36f595a22ef749d5da11b4e",
-    "currentDatabaseSha256": "eb14ac57a49824cca96764f98a565cd8b6b63c2d4b1f5ebbe73b822467f72a21",
+    "version": "0.2.0",
+    "previousVersion": "0.1.1",
+    "releasedOn": "2026-12-04",
+    "previousDatabaseSha256": "eb14ac57a49824cca96764f98a565cd8b6b63c2d4b1f5ebbe73b822467f72a21",
+    "currentDatabaseSha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
     "entries": 758497,
-    "entriesChanged": 0,
+    "translationsChanged": 45158,
     "phoneticsChanged": 0,
-    "translationsChanged": 0,
-    "aliasesBefore": 56434,
-    "aliasesAfter": 57647,
-    "aliasesAdded": 1213,
-    "aliasesCorrected": 87,
-    "aliasesRemoved": 0,
-    "verbInflections": {
-      "file": "verb-inflections.json",
-      "sha256": "5bc7679318280f0794568cfa1ad9f51dbd8fcdf280a1bb06dc093120fd1520ea",
-      "forms": 17436,
-      "pastTenses": 8788,
-      "pastParticiples": 8812,
-      "presentParticiples": 8523,
-      "multipleLemmas": 59,
-      "valid": true
-    },
-    "differenceFile": "changes/aliases-vs-v0.1.0.jsonl.gz",
-    "source": "Pinned ECDICT exchange fields, explicit entry form notes and retained aliases",
-    "schemaChanged": false
-  }
+    "entryKeysChanged": 0,
+    "aliasesChanged": 0,
+    "aliases": 57647,
+    "schemaChanged": false,
+    "batchesScreened": 76,
+    "netTranslationsAfterBatch76": 45154,
+    "postReviewTouchedHeadwords": 11,
+    "differenceFile": "changes/translations-vs-v0.1.1.jsonl.gz"
+  },
+  "semanticAccuracyCertified": false
 }

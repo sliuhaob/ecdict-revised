@@ -22,4 +22,6 @@
 
 `attribution/consultation-index.jsonl.gz` 保存已有终审记录中的来源链接和访问时间。部分为合并检索返回的候选链接，具体支持范围需核对原页面；索引覆盖情况见 [SOURCES.json](SOURCES.json)。
 
+v0.2.0 的[分义修订来源索引](attribution/sense-review-v0.2.0.jsonl.gz)保留本轮记录的公开参考链接。带有主题的记录可按词头或话题查询，只有批号的记录对应整批查证。
+
 许可全文位于 `licenses/`。`HISTORICAL-CORRECTIONS.txt` 保留早期修订的署名与历史记录。分发相关材料时请保留这些声明；查证链接不授予链接网站全文的再发布权。本包仅提供来源索引，不附网页正文缓存。
