@@ -1,0 +1,29 @@
+{
+  "version": "0.3.0",
+  "previousVersion": "0.2.0",
+  "releasedOn": "2026-12-20",
+  "previousDatabaseSha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
+  "currentDatabaseSha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
+  "entries": 819022,
+  "existingEntriesScreened": 758497,
+  "translationsChanged": 18907,
+  "newEntries": 60525,
+  "pluralPhrasesAdded": 60506,
+  "entriesRemoved": 0,
+  "oldPhoneticsChanged": 0,
+  "aliases": 64828,
+  "aliasesAdded": 7181,
+  "oldAliasesChanged": 0,
+  "wordForms": 125767,
+  "distinctForms": 121436,
+  "kinds": {
+    "adverb": 5672,
+    "ing": 9306,
+    "plural": 102919,
+    "third": 7870
+  },
+  "schemaChanged": true,
+  "addedTable": "word_forms",
+  "differenceFile": "changes/translations-vs-v0.2.0.jsonl.gz",
+  "aliasesFile": "changes/aliases-vs-v0.2.0.jsonl.gz"
+}

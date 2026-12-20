@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
-const TABLES = { entries: ['word', 'phonetic', 'translation'], aliases: ['alias', 'target'] };
+const TABLES = { entries: ['word', 'phonetic', 'translation'], aliases: ['alias', 'target'], word_forms: ['form', 'lemma', 'kind'] };
 const SCHEMA = `CREATE TABLE entries (
   word TEXT PRIMARY KEY COLLATE NOCASE,
   phonetic TEXT NOT NULL DEFAULT '',
@@ -13,6 +13,12 @@ const SCHEMA = `CREATE TABLE entries (
 CREATE TABLE aliases (
   alias TEXT PRIMARY KEY COLLATE NOCASE,
   target TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE word_forms (
+  form TEXT NOT NULL COLLATE NOCASE,
+  lemma TEXT NOT NULL COLLATE NOCASE,
+  kind TEXT NOT NULL CHECK(kind IN ('plural','adverb','ing','third')),
+  PRIMARY KEY(form,lemma,kind)
 ) WITHOUT ROWID;`;
 function openRead(file) {
   if (!fs.statSync(file).isFile()) throw new Error('Not a regular database file');
@@ -33,7 +39,7 @@ function inspect(db) {
     const actual = db.prepare(`PRAGMA table_info(${name})`).all().map(x => x.name);
     if (JSON.stringify(actual) !== JSON.stringify(columns)) throw new Error(`Schema mismatch: ${name}`);
     const hash = crypto.createHash('sha256'); let count = 0;
-    for (const row of db.prepare(`SELECT ${columns.join(',')} FROM ${name} ORDER BY ${columns[0]} COLLATE BINARY`).iterate()) {
+    for (const row of db.prepare(`SELECT ${columns.join(',')} FROM ${name} ORDER BY ${columns.map(c => c+' COLLATE BINARY').join(',')}`).iterate()) {
       if (columns.some(c => typeof row[c] !== 'string')) throw new Error(`Non-text field in ${name}`);
       hash.update(JSON.stringify(columns.map(c => row[c])) + '\n'); count++;
     }
@@ -43,14 +49,18 @@ function inspect(db) {
   const blankTranslations = db.prepare("SELECT count(*) n FROM entries WHERE trim(translation)='' ").get().n;
   const blankKeys = db.prepare("SELECT (SELECT count(*) FROM entries WHERE trim(word)='')+(SELECT count(*) FROM aliases WHERE trim(alias)='' OR trim(target)='') n").get().n;
   const orphanAliases = db.prepare('SELECT count(*) n FROM aliases a LEFT JOIN entries e ON e.word=a.target WHERE e.word IS NULL').get().n;
-  return { tables, integrity, blankTranslations, blankKeys, orphanAliases,
-    valid: integrity.length === 1 && integrity[0] === 'ok' && !blankTranslations && !blankKeys && !orphanAliases };
+  const invalidForms = db.prepare(`SELECT count(*) n FROM word_forms w
+    LEFT JOIN entries e ON e.word=w.lemma
+    WHERE e.word IS NULL OR w.form=w.lemma OR trim(w.form)=''
+      OR w.kind NOT IN ('plural','adverb','ing','third')`).get().n;
+  return { tables, integrity, blankTranslations, blankKeys, orphanAliases, invalidForms,
+    valid: integrity.length === 1 && integrity[0] === 'ok' && !blankTranslations && !blankKeys && !orphanAliases && !invalidForms };
 }
 function writeCsv(db, table, file) {
   const cols = TABLES[table]; if (!cols) throw new Error('Unknown table');
   const fd = fs.openSync(file, 'wx'); let count = 0, buffer = cols.join(',') + '\r\n';
   try {
-    for (const row of db.prepare(`SELECT ${cols.join(',')} FROM ${table} ORDER BY ${cols[0]} COLLATE BINARY`).iterate()) {
+    for (const row of db.prepare(`SELECT ${cols.join(',')} FROM ${table} ORDER BY ${cols.map(c => c+' COLLATE BINARY').join(',')}`).iterate()) {
       buffer += cols.map(c => '"' + row[c].replaceAll('"', '""') + '"').join(',') + '\r\n';
       count++;
       if (buffer.length >= 1024 * 1024) { fs.writeSync(fd, buffer); buffer = ''; }

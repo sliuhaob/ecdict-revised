@@ -1,15 +1,19 @@
-# ECDICT Revised v0.2.0
+## 词形还原与分义修订
 
-2026-12-04 发布。按词头顺序完成 76 批筛查，重点复核容易混写的义项、短语和词形。完成顺序筛查后，结合应用的动词原形查询复查了 11 个词头，包括 discard、thong、bedsit 及相关词形。
+现在可以按词性查询原形。例如，`happily` 对应 `happy`，`running` 对应 `run`。`leaves` 同时保留名词单数 `leaf` 和动词原形 `leave`。
 
-- 相对 v0.1.1，45,158 个词头的中文释义有更新。全库收录 758,497 个词头、57,647 条词形映射。
-- `walkthrough` 分列游戏攻略、操作演示、实地走查和排演。`wound` 标明表示伤口与表示缠绕、上发条时的读音和用法。
-- 附逐词新旧释义、相对固定 ECDICT 原版的差异、查证来源索引和文件校验和。
+- `balloon flowers` 可直接查到“桔梗”，并关联单数 `balloon flower`。
+- `smash` 的撞击声、猛击、扣球、破产等含义分行展示，近义表达保留在同一行。
+- 相对 v0.2.0，修订 18,907 个已有词头，新增 60,525 个词头，其中 60,506 个是名词词组复数。
 
-下载 `ecdict-revised-v0.2.0.zip` 即可获得完整 SQLite、两个 CSV 及配套动词词形文件。解压后可用 Node.js 24+ 校验所有文件。
+全库现有 **819,022 个词头**、64,828 条别名和 125,767 条带类型的词形关系。经过全库自动筛查及重点校订，部分词义或词形仍可能有误。
 
-```sh
-node scripts/verify.cjs data/ecdict.sqlite --checksums SHA256SUMS
-```
+## 下载与兼容性
 
-[使用说明](https://github.com/sliuhaob/ecdict-revised/blob/v0.2.0/README.md) · [修订及来源署名](https://github.com/sliuhaob/ecdict-revised/blob/v0.2.0/ATTRIBUTION.md)。基础 ECDICT 内容和脚本采用 MIT，新增中文修订采用 CC BY-SA 4.0。
+下载下方 **ecdict-revised-v0.3.0.zip** 并解压。SQLite、三张表的 CSV、动词词形 JSON、逐词前后对照和许可都在压缩包内。
+
+原有 `entries`、`aliases` 表和 `verb-inflections.json` 继续可用。新增 `word_forms` 表及 `word_forms.csv`。如要从 CSV 重建，请使用随包附带的新脚本。
+
+SQLite 完整性及 CSV 往返测试通过。[数据格式与用法](https://github.com/sliuhaob/ecdict-revised/blob/v0.3.0/SCHEMA.md) · [校验结果](https://github.com/sliuhaob/ecdict-revised/blob/v0.3.0/VALIDATION.json)
+
+发布附件中的 SHA256SUMS 用于核对 ZIP。解压后的 SHA256SUMS 用于核对包内文件。

@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
-  "datasetVersion": "0.2.0",
-  "preparedOn": "2026-12-04",
+  "datasetVersion": "0.3.0",
+  "preparedOn": "2026-12-20",
   "base": {
     "name": "ECDICT",
     "repository": "https://github.com/skywind3000/ECDICT",
@@ -50,6 +50,20 @@
       "use": "Historical selection of audit ranges only; no wordfreq code or ranking data bundled",
       "dataLicense": "CC-BY-SA-4.0",
       "codeLicense": "Apache-2.0"
+    },
+    {
+      "name": "Chinese Open WordNet (Francis Bond and Shan Wang)",
+      "url": "https://bond-lab.github.io/cow/",
+      "licenseFile": "licenses/COW-LICENSE.txt",
+      "use": "Chinese synonym evidence for sense boundaries",
+      "sha256": "379fd2e41d3e1395f9f27cf23a39c6181849ffb4020c14a07ed2a4d4dd651122"
+    },
+    {
+      "name": "LemmInflect 0.2.4 (Brad Jascob)",
+      "url": "https://github.com/bjascob/LemmInflect",
+      "licenseFile": "licenses/LEMMINFLECT-LICENSE.txt",
+      "use": "Inflection lookup data for building grammatical relations",
+      "wheelSha256": "d307475e294b235331aa22067f7de4fd3af2764ccc2db6abd81d5e5b0f39f31a"
     }
   ],
   "indexes": {
@@ -84,5 +98,15 @@
     "source": "Pinned ECDICT exchange fields, explicit entry form notes and retained aliases",
     "upstreamCommit": "82c9872576b23118d7c42e920c11beb77f510ae2",
     "upstreamFileSha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf"
+  },
+  "wordForms": {
+    "sources": [
+      "ECDICT exchange",
+      "WordNet 3.0",
+      "LemmInflect 0.2.4",
+      "existing entry annotations and scoped spelling rules"
+    ],
+    "wordnetArchiveSha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "versionSummary": "changes/v0.3.0.json"
   }
 }

@@ -8,7 +8,7 @@ const { SCHEMA, writeCsv, csvRows, inspect, inspectInflections, sha256, safeRela
 test('CSV round trip preserves commas, quotes, line breaks, literal separators and Unicode', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ecdict-release-test-'));
   const input = path.join(dir, 'input.sqlite'), output = path.join(dir, 'output.sqlite');
-  const created = [input, output, path.join(dir, 'entries.csv'), path.join(dir, 'aliases.csv'), path.join(dir, 'bad.csv')];
+  const created = [input, output, path.join(dir, 'entries.csv'), path.join(dir, 'aliases.csv'), path.join(dir, 'bad.csv'), path.join(dir, 'word_forms.csv')];
   let db;
   try {
     db = new DatabaseSync(input); db.exec(SCHEMA);
@@ -21,8 +21,9 @@ test('CSV round trip preserves commas, quotes, line breaks, literal separators a
     const add = db.prepare('INSERT INTO entries VALUES (?,?,?)');
     rows.forEach(r => add.run(...r)); db.prepare('INSERT INTO aliases VALUES (?,?)').run('alphas', 'alpha');
     assert.throws(() => add.run('ALPHA', '', 'duplicate'));
+    db.prepare('INSERT INTO word_forms VALUES (?,?,?)').run('alphas','alpha','plural');
     const expected = inspect(db); assert.equal(expected.valid, true);
-    for (const table of ['entries', 'aliases']) writeCsv(db, table, path.join(dir, table + '.csv'));
+    for (const table of ['entries', 'aliases', 'word_forms']) writeCsv(db, table, path.join(dir, table + '.csv'));
     db.close(); db = null;
     const build = spawnSync(process.execPath, [path.join(__dirname, 'build.cjs'), dir, output], { encoding: 'utf8' });
     assert.equal(build.status, 0, build.stderr);
@@ -38,6 +39,23 @@ test('CSV round trip preserves commas, quotes, line breaks, literal separators a
     for (const file of created) if (fs.existsSync(file)) fs.unlinkSync(file);
     fs.rmdirSync(dir);
   }
+});
+test('typed forms preserve alternative lemmas and reject invalid relations', () => {
+  const db = new DatabaseSync(':memory:');
+  try {
+    db.exec(SCHEMA);
+    const add = db.prepare('INSERT INTO entries (word, translation) VALUES (?, ?)');
+    add.run('leaf', 'n. 叶子'); add.run('leave', 'v. 离开');
+    const link = db.prepare('INSERT INTO word_forms VALUES (?,?,?)');
+    link.run('leaves', 'leaf', 'plural'); link.run('leaves', 'leave', 'third');
+    assert.equal(inspect(db).valid, true);
+    assert.equal(db.prepare("SELECT count(*) n FROM word_forms WHERE form='Leaves'").get().n, 2);
+    assert.throws(() => link.run('leaves', 'leaf', 'plural'));
+    assert.throws(() => link.run('leaves', 'leaf', 'unknown'));
+    link.run('leaf', 'leaf', 'plural'); link.run('running', 'run', 'ing');
+    assert.equal(inspect(db).invalidForms, 2);
+    assert.equal(inspect(db).valid, false);
+  } finally { db.close(); }
 });
 test('validation detects blank meanings and orphan aliases', () => {
   const db = new DatabaseSync(':memory:');

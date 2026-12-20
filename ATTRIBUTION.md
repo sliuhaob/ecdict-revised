@@ -18,6 +18,12 @@
 
 部分条目还参考过 Oxford、Longman、Cambridge、Merriam-Webster、Collins，以及政府、大学和专业机构资料。相关来源保留各自权利，本项目为独立编辑成果。
 
+## v0.3.0 辅助数据
+
+- [Chinese Open WordNet](https://bond-lab.github.io/cow/)，Francis Bond、Shan Wang，2013–2014。利用中文同义关系辅助分义。[许可](licenses/COW-LICENSE.txt)
+- [LemmInflect 0.2.4](https://github.com/bjascob/LemmInflect)，Brad Jascob，2019。用词形表辅助核对动词变形和名词复数。[MIT 许可](licenses/LEMMINFLECT-LICENSE.txt)
+- 参考 Princeton WordNet 3.0 的词性、同义集合、不规则词形及副词与形容词的派生关系。[许可](licenses/WORDNET-3.0.txt)
+
 ## 来源记录与许可
 
 `attribution/consultation-index.jsonl.gz` 保存已有终审记录中的来源链接和访问时间。部分为合并检索返回的候选链接，具体支持范围需核对原页面；索引覆盖情况见 [SOURCES.json](SOURCES.json)。

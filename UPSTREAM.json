@@ -1,8 +1,8 @@
 {
   "dataset": "ECDICT Revised",
-  "version": "0.2.0",
-  "contentThrough": "2026-12-04",
-  "preparedOn": "2026-12-04",
+  "version": "0.3.0",
+  "contentThrough": "2026-12-19",
+  "preparedOn": "2026-12-20",
   "origin": {
     "repository": "https://github.com/skywind3000/ECDICT",
     "comparisonGitCommit": "82c9872576b23118d7c42e920c11beb77f510ae2",
@@ -10,7 +10,7 @@
     "historicalDownloadCommitKnown": false,
     "note": "A pinned official original CSV is used for direct comparison. Its contents match the earliest retained local subset after outer whitespace normalization. The exact historical download operation is not reconstructed."
   },
-  "schema": "local-simplified-entries-aliases-v1",
+  "schema": "local-simplified-entries-aliases-word-forms-v2",
   "upstreamFullSchemaCompatible": false,
   "comparisonBaseline": {
     "id": "ecdict-official-basic-csv-82c9872576b23118d7c42e920c11beb77f510ae2",
@@ -30,31 +30,35 @@
   },
   "release": {
     "file": "data/ecdict.sqlite",
-    "sha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
-    "bytes": 53665792,
+    "sha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
+    "bytes": 56950784,
     "tables": {
       "entries": {
-        "rows": 758497,
-        "logicalSha256": "6fe9a88d61cc5720c3b0b52deb5943dc7b02cb3cd06a8c181ab4500f5dbafbad"
+        "rows": 819022,
+        "logicalSha256": "d7c1e210025224965845ae454287c5b8d8810556cd98d26564b1715097459232"
       },
       "aliases": {
-        "rows": 57647,
-        "logicalSha256": "c15d2266c36a2481be4eec840218f7475c8c7bf065e2030b244c2605971ae1f2"
+        "rows": 64828,
+        "logicalSha256": "ad874b2b79850e66856ad143c7bed50a7d5a9f3e88f397f2bae5476e2900aad9"
+      },
+      "word_forms": {
+        "rows": 125767,
+        "logicalSha256": "9b962a1fc3c65738848583ae6eb779fa4d554e5acc24f91214bdb868d0aa0796"
       }
     }
   },
   "differences": {
     "sourceEntries": 770611,
-    "currentEntries": 758497,
-    "commonEntries": 745030,
-    "added": 13467,
-    "absentFromCurrent": 25581,
-    "contentRevised": 111535,
-    "translationRevised": 111535,
+    "currentEntries": 819022,
+    "commonEntries": 745031,
+    "added": 73991,
+    "absentFromCurrent": 25580,
+    "contentRevised": 125828,
+    "translationRevised": 125828,
     "phoneticRevised": 0,
-    "formattingOnly": 114209,
-    "byteIdenticalCommonEntries": 519286,
-    "netEntries": -12114
+    "formattingOnly": 113197,
+    "byteIdenticalCommonEntries": 506006,
+    "netEntries": 48411
   },
   "comparisonRules": {
     "fields": [
@@ -85,7 +89,9 @@
     "sharedContentDifferencesIgnoringOuterWhitespace": 0,
     "upstreamAbsentFromSnapshot": 13570,
     "upstreamAbsentFromBothSnapshotAndCurrent": 13483,
-    "upstreamInSnapshotButAbsentFromCurrent": 12098
+    "upstreamInSnapshotButAbsentFromCurrent": 12098,
+    "comparisonThroughVersion": "0.2.0",
+    "note": "The two historical absence counts compare the early snapshot with v0.2.0. One more upstream headword, baseball cards, was restored in v0.3.0."
   },
   "historicalLocalStage": {
     "id": "local-revised-2026-09-13",
@@ -96,7 +102,7 @@
     "aliasDifferenceThroughVersion": "0.1.0"
   },
   "comparisonLimitation": "Text-level net differences in the retained three entry fields, not a certification of correct senses or an audit of omitted upstream fields. Absence includes historical import scope differences.",
-  "entryMeaningsThrough": "2026-12-04",
+  "entryMeaningsThrough": "2026-12-19",
   "verbInflections": {
     "file": "data/verb-inflections.json",
     "sha256": "5bc7679318280f0794568cfa1ad9f51dbd8fcdf280a1bb06dc093120fd1520ea",
@@ -107,5 +113,5 @@
     "multipleLemmas": 59,
     "valid": true
   },
-  "currentVersionChange": "changes/v0.2.0.json"
+  "currentVersionChange": "changes/v0.3.0.json"
 }

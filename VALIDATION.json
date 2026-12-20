@@ -1,19 +1,23 @@
 {
-  "datasetVersion": "0.2.0",
-  "preparedOn": "2026-12-04",
+  "datasetVersion": "0.3.0",
+  "preparedOn": "2026-12-20",
   "runtime": {
     "node": "v26.2.0"
   },
   "database": {
-    "sha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
+    "sha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
     "tables": {
       "entries": {
-        "rows": 758497,
-        "logicalSha256": "6fe9a88d61cc5720c3b0b52deb5943dc7b02cb3cd06a8c181ab4500f5dbafbad"
+        "rows": 819022,
+        "logicalSha256": "d7c1e210025224965845ae454287c5b8d8810556cd98d26564b1715097459232"
       },
       "aliases": {
-        "rows": 57647,
-        "logicalSha256": "c15d2266c36a2481be4eec840218f7475c8c7bf065e2030b244c2605971ae1f2"
+        "rows": 64828,
+        "logicalSha256": "ad874b2b79850e66856ad143c7bed50a7d5a9f3e88f397f2bae5476e2900aad9"
+      },
+      "word_forms": {
+        "rows": 125767,
+        "logicalSha256": "9b962a1fc3c65738848583ae6eb779fa4d554e5acc24f91214bdb868d0aa0796"
       }
     },
     "integrity": [
@@ -22,33 +26,35 @@
     "blankTranslations": 0,
     "blankKeys": 0,
     "orphanAliases": 0,
+    "invalidForms": 0,
     "valid": true
   },
   "csvRoundTrip": {
     "logicalContentEqual": true,
-    "entriesCompared": 758497,
-    "aliasesCompared": 57647
+    "entriesCompared": 819022,
+    "aliasesCompared": 64828,
+    "wordFormsCompared": 125767
   },
   "scriptTests": {
     "command": "node --test scripts/test.cjs",
     "passed": true,
-    "testCases": 5
+    "testCases": 6
   },
   "upstreamComparison": {
     "sourceCsvSha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf",
     "sourceGitBlobVerified": true,
     "counts": {
       "sourceEntries": 770611,
-      "currentEntries": 758497,
-      "commonEntries": 745030,
-      "added": 13467,
-      "absentFromCurrent": 25581,
-      "contentRevised": 111535,
-      "translationRevised": 111535,
+      "currentEntries": 819022,
+      "commonEntries": 745031,
+      "added": 73991,
+      "absentFromCurrent": 25580,
+      "contentRevised": 125828,
+      "translationRevised": 125828,
       "phoneticRevised": 0,
-      "formattingOnly": 114209,
-      "byteIdenticalCommonEntries": 519286,
-      "netEntries": -12114
+      "formattingOnly": 113197,
+      "byteIdenticalCommonEntries": 506006,
+      "netEntries": 48411
     }
   },
   "verbInflections": {
@@ -62,22 +68,45 @@
     "valid": true
   },
   "versionComparison": {
-    "version": "0.2.0",
-    "previousVersion": "0.1.1",
-    "releasedOn": "2026-12-04",
-    "previousDatabaseSha256": "eb14ac57a49824cca96764f98a565cd8b6b63c2d4b1f5ebbe73b822467f72a21",
-    "currentDatabaseSha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
-    "entries": 758497,
-    "translationsChanged": 45158,
-    "phoneticsChanged": 0,
-    "entryKeysChanged": 0,
-    "aliasesChanged": 0,
-    "aliases": 57647,
-    "schemaChanged": false,
-    "batchesScreened": 76,
-    "netTranslationsAfterBatch76": 45154,
-    "postReviewTouchedHeadwords": 11,
-    "differenceFile": "changes/translations-vs-v0.1.1.jsonl.gz"
+    "version": "0.3.0",
+    "previousVersion": "0.2.0",
+    "releasedOn": "2026-12-20",
+    "previousDatabaseSha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
+    "currentDatabaseSha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
+    "entries": 819022,
+    "existingEntriesScreened": 758497,
+    "translationsChanged": 18907,
+    "newEntries": 60525,
+    "pluralPhrasesAdded": 60506,
+    "entriesRemoved": 0,
+    "oldPhoneticsChanged": 0,
+    "aliases": 64828,
+    "aliasesAdded": 7181,
+    "oldAliasesChanged": 0,
+    "wordForms": 125767,
+    "distinctForms": 121436,
+    "kinds": {
+      "adverb": 5672,
+      "ing": 9306,
+      "plural": 102919,
+      "third": 7870
+    },
+    "schemaChanged": true,
+    "addedTable": "word_forms",
+    "differenceFile": "changes/translations-vs-v0.2.0.jsonl.gz",
+    "aliasesFile": "changes/aliases-vs-v0.2.0.jsonl.gz"
   },
-  "semanticAccuracyCertified": false
+  "semanticAccuracyCertified": false,
+  "lookupChecks": {
+    "verified": 125767,
+    "legacyForms": 17436,
+    "checked": 79432,
+    "totalLines": 988597,
+    "missingLinks": 0,
+    "changedMismatches": 0,
+    "missingLegacy": 0,
+    "errors": [],
+    "discrepancies": [],
+    "wrong": []
+  }
 }

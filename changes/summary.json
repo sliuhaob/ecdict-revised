@@ -1,6 +1,6 @@
 {
   "sourceCsvSha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf",
-  "currentDatabaseSha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
+  "currentDatabaseSha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
   "comparedFields": [
     "word",
     "phonetic",
@@ -22,16 +22,16 @@
   "contentComparison": "Both translation and phonetic are compared after ECMAScript String.trim(); original strings are retained in before/after records",
   "counts": {
     "sourceEntries": 770611,
-    "currentEntries": 758497,
-    "commonEntries": 745030,
-    "added": 13467,
-    "absentFromCurrent": 25581,
-    "contentRevised": 111535,
-    "translationRevised": 111535,
+    "currentEntries": 819022,
+    "commonEntries": 745031,
+    "added": 73991,
+    "absentFromCurrent": 25580,
+    "contentRevised": 125828,
+    "translationRevised": 125828,
     "phoneticRevised": 0,
-    "formattingOnly": 114209,
-    "byteIdenticalCommonEntries": 519286,
-    "netEntries": -12114
+    "formattingOnly": 113197,
+    "byteIdenticalCommonEntries": 506006,
+    "netEntries": 48411
   },
   "caveat": "Absence includes import scope differences and later removals; not all absences are editorial deletions. Content revision counts are text differences, not accuracy certification."
 }

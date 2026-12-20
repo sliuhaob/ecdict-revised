@@ -4,47 +4,52 @@
 
 采用 AI 辅助修订，重点处理误译、乱码、错别字、词性和词形说明，并拆分混写义项。
 
-**版本 v0.2.0** · 2026-12-04 发布
+**v0.3.0** · 2026-12-20 · [下载完整词库](https://github.com/sliuhaob/ecdict-revised/releases/download/v0.3.0/ecdict-revised-v0.3.0.zip) · [版本说明和校验值](https://github.com/sliuhaob/ecdict-revised/releases/tag/v0.3.0)
+
+## 本版更新
+
+| 查询 | 可查看的词条 |
+| --- | --- |
+| `happily`、`gently` | 原词及对应形容词 `happy`、`gentle` |
+| `balloon flowers` | 桔梗，单数为 `balloon flower` |
+| `leaves` | 名词单数 `leaf` 和动词原形 `leave` |
+| `running`、`lying` | 保留原有释义，也可查 `run`、`lie` |
+| `smash` | 打碎、撞击声、猛击、扣球、破产等意思分行，近义表达同列 |
+
+相对 v0.2.0，修订 18,907 个已有词头，新增 60,525 个词头，其中 60,506 个是名词词组复数。原有词头、音标和别名均保留。[逐词前后对照](changes/translations-vs-v0.2.0.jsonl.gz) · [新增别名](changes/aliases-vs-v0.2.0.jsonl.gz)
 
 ## 数据概况
 
 | 项目 | 数量 |
 | --- | ---: |
+| 当前词条 | 819,022 |
+| 单目标别名 | 64,828 |
+| 带类型的词形关系 | 125,767 |
+| 保留的动词词形记录 | 17,436 |
 | ECDICT 原版词条 | 770,611 |
-| 当前词条 | 758,497 |
-| 词形映射 | 57,647 |
-| 共有词条的释义修订 | 111,535 |
-| 新增词头 | 13,467 |
-| 原版未保留的词头 | 25,581 |
+| 与原版共有且释义有修订的词头 | 125,828 |
+| 相对原版新增词头 | 73,991 |
+| 原版未保留的词头 | 25,580 |
 
-直接对照[固定版本的官方 `ecdict.csv`](https://github.com/skywind3000/ECDICT/blob/82c9872576b23118d7c42e920c11beb77f510ae2/ecdict.csv)，统计最终净变化，纯大小写和首尾空白变化单列。未保留词头包括早期快照已缺失的 13,483 条和后续移除的 12,098 条。详细口径及哈希见 [UPSTREAM.json](UPSTREAM.json)。
+与[固定版本的官方 CSV](https://github.com/skywind3000/ECDICT/blob/82c9872576b23118d7c42e920c11beb77f510ae2/ecdict.csv) 直接对照，纯大小写和首尾空白变化单列。详见 [UPSTREAM.json](UPSTREAM.json)。词形和释义经过全库自动筛查及重点校订，仍可能有误判或遗漏。
 
-## 修订示例
+## 使用
 
-| 词条 | 原版释义 | 当前释义 |
-| --- | --- | --- |
-| double fare | 双程票 | n. 双倍票价, 双倍车费 |
-| alacritously | [网络] 卑鄙地 | adv. 欣然地，乐意地；adv. 敏捷地 |
-| drug driving | [法] 酒醉后驾驶 | [法律] 受毒品或药物影响的驾驶, 毒驾 |
+解压 [v0.3.0 数据包](https://github.com/sliuhaob/ecdict-revised/releases/download/v0.3.0/ecdict-revised-v0.3.0.zip) 后，直接查询 `data/ecdict.sqlite`。SQLite 保留 `entries` 和 `aliases` 两张表，增加 `word_forms` 表，允许同一词形对应多个原形和词性。查询时保留原词条并展示全部匹配项。
 
-## 下载与使用
+~~~sql
+SELECT f.kind, e.word, e.translation
+FROM word_forms AS f JOIN entries AS e ON f.lemma=e.word
+WHERE f.form='leaves';
+~~~
 
-下载 [v0.2.0 完整数据包](https://github.com/sliuhaob/ecdict-revised/releases/download/v0.2.0/ecdict-revised-v0.2.0.zip)，解压后可用以下文件。
+`data/` 中另有 `entries.csv`、`aliases.csv`、`word_forms.csv` 和 `verb-inflections.json`。使用过去式、过去分词等信息时，请将 JSON 保留在数据库旁。CSV 各列请按文本导入。完整数据随 Release 分发。
 
-- `data/ecdict.sqlite`：直接查询。
-- `data/entries.csv`：词头、音标、中文释义。
-- `data/aliases.csv`：词形到词头的映射。
-- `data/verb-inflections.json`：17,436 个动词词形的原形与时态类型，可用于原词形/动词原形切换。
+使用 Node.js 24 或更新版本，在解压目录验证文件。
 
-本版完成 76 批顺序筛查。相对 v0.1.1，有 **45,158 个词头**更新了中文释义。例如，`walkthrough` 区分游戏攻略、操作演示、实地走查和排演，`XP` 分列游戏经验值与软件开发中的极限编程。可下载[逐词前后对照](changes/translations-vs-v0.1.1.jsonl.gz)。
-
-完整数据通过 Release 附件分发。CSV 用电子表格打开时，请将各列按文本导入。字段结构和重建命令见 [SCHEMA.md](SCHEMA.md)。
-
-使用 Node.js 24+ 校验解压后的文件：
-
-```sh
+~~~sh
 node scripts/verify.cjs data/ecdict.sqlite --checksums SHA256SUMS
-```
+~~~
 
 ## 文档与许可
 

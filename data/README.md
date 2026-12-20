@@ -1,9 +1,8 @@
-# 词库数据
+# 词库文件
 
-从 GitHub Releases 下载并解压数据包：
+[下载 v0.3.0 完整数据包](https://github.com/sliuhaob/ecdict-revised/releases/download/v0.3.0/ecdict-revised-v0.3.0.zip)。解压后可直接使用 `data/ecdict.sqlite`。
 
-- `ecdict.sqlite`：直接查询。
-- `entries.csv`、`aliases.csv`：数据处理与重建。
-- `verb-inflections.json`：动词词形的原形与类型，使用切换功能时放在 SQLite 文件旁。
+- `entries.csv`、`aliases.csv`、`word_forms.csv` 为三张数据表的导出文件。
+- `verb-inflections.json` 提供动词词形、原形和时态类型。请保留在数据库旁。
 
-大数据文件由 `.gitignore` 排除，通过 Release 附件分发。使用和分发时保留根目录 LICENSE、ATTRIBUTION.md 及 licenses/。
+大数据文件通过 Release 附件分发。使用和分发时保留根目录 LICENSE、ATTRIBUTION.md 及 licenses 目录。
