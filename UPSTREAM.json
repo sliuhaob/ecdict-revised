@@ -1,8 +1,8 @@
 {
   "dataset": "ECDICT Revised",
-  "version": "0.3.0",
-  "contentThrough": "2026-12-19",
-  "preparedOn": "2026-12-20",
+  "version": "0.3.2",
+  "contentThrough": "2026-12-28",
+  "preparedOn": "2026-12-28",
   "origin": {
     "repository": "https://github.com/skywind3000/ECDICT",
     "comparisonGitCommit": "82c9872576b23118d7c42e920c11beb77f510ae2",
@@ -30,12 +30,12 @@
   },
   "release": {
     "file": "data/ecdict.sqlite",
-    "sha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
-    "bytes": 56950784,
+    "sha256": "c967057cde3a616b9870957b10e0cc8be3b9b5605ddf4fd8f7f39df5964e7832",
+    "bytes": 63193088,
     "tables": {
       "entries": {
         "rows": 819022,
-        "logicalSha256": "d7c1e210025224965845ae454287c5b8d8810556cd98d26564b1715097459232"
+        "logicalSha256": "609b21e47c9992467ae0f472cd55efee91849ad59acc99ad70be1edaa9e6b71e"
       },
       "aliases": {
         "rows": 64828,
@@ -43,7 +43,7 @@
       },
       "word_forms": {
         "rows": 125767,
-        "logicalSha256": "9b962a1fc3c65738848583ae6eb779fa4d554e5acc24f91214bdb868d0aa0796"
+        "logicalSha256": "2f50e69ea0a0d130c5439fe22e6bc9f078cb03b20f7fc896f9c34c01f8f9787d"
       }
     }
   },
@@ -53,11 +53,11 @@
     "commonEntries": 745031,
     "added": 73991,
     "absentFromCurrent": 25580,
-    "contentRevised": 125828,
-    "translationRevised": 125828,
+    "contentRevised": 135447,
+    "translationRevised": 135447,
     "phoneticRevised": 0,
-    "formattingOnly": 113197,
-    "byteIdenticalCommonEntries": 506006,
+    "formattingOnly": 112606,
+    "byteIdenticalCommonEntries": 496978,
     "netEntries": 48411
   },
   "comparisonRules": {
@@ -102,16 +102,19 @@
     "aliasDifferenceThroughVersion": "0.1.0"
   },
   "comparisonLimitation": "Text-level net differences in the retained three entry fields, not a certification of correct senses or an audit of omitted upstream fields. Absence includes historical import scope differences.",
-  "entryMeaningsThrough": "2026-12-19",
+  "entryMeaningsThrough": "2026-12-28",
   "verbInflections": {
     "file": "data/verb-inflections.json",
-    "sha256": "5bc7679318280f0794568cfa1ad9f51dbd8fcdf280a1bb06dc093120fd1520ea",
+    "sha256": "57cabe96d75a6b7fadcc191ccb8adc359d8c925176c574138e75bfde6263ee39",
     "forms": 17436,
+    "nonVerbKeys": [
+      "constructor"
+    ],
     "pastTenses": 8788,
     "pastParticiples": 8812,
     "presentParticiples": 8523,
     "multipleLemmas": 59,
     "valid": true
   },
-  "currentVersionChange": "changes/v0.3.0.json"
+  "currentVersionChange": "changes/v0.3.2.json"
 }

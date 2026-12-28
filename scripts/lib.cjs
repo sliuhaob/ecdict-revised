@@ -109,7 +109,14 @@ function inspectInflections(db, file) {
   const entry = db.prepare('SELECT word FROM entries WHERE word=?');
   const alias = db.prepare('SELECT target FROM aliases WHERE alias=?');
   let forms = 0, pastTenses = 0, pastParticiples = 0, presentParticiples = 0, multipleLemmas = 0;
+  const nonVerbKeys = [];
   for (const [form, candidates] of Object.entries(data.forms)) {
+    // Older JS readers look under this inherited key even for an exact noun.
+    if (form === 'constructor' && Array.isArray(candidates) && candidates.length === 0 &&
+        entry.get(form) && !alias.get(form)) {
+      nonVerbKeys.push(form);
+      continue;
+    }
     if (!form.trim() || form !== form.trim().toLowerCase() || !Array.isArray(candidates) || !candidates.length)
       throw new Error('Invalid verb form: ' + form);
     const seen = new Set(), types = new Set();
@@ -127,6 +134,6 @@ function inspectInflections(db, file) {
     presentParticiples += Number(types.has('i')); multipleLemmas += Number(candidates.length > 1);
   }
   if (!forms) throw new Error('Empty verb inflections');
-  return { file: path.basename(file), sha256: sha256(file), forms, pastTenses, pastParticiples, presentParticiples, multipleLemmas, valid: true };
+  return { file: path.basename(file), sha256: sha256(file), forms, nonVerbKeys, pastTenses, pastParticiples, presentParticiples, multipleLemmas, valid: true };
 }
 module.exports = { TABLES, SCHEMA, openRead, sha256, inspect, inspectInflections, writeCsv, csvRows, safeRelative };

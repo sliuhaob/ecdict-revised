@@ -66,7 +66,8 @@ UTF-8，无 BOM，逗号分隔，CRLF 记录分隔。数据字段用双引号包
 {"version":1,"source":"...","forms":{"atoned":[{"lemma":"atone","types":["d","p"]}],"atoning":[{"lemma":"atone","types":["i"]}]}}
 ```
 
-- `forms` 的键为词形，值为原形候选数组；首项对应 `aliases` 的目标。
+- `forms` 的动词词形键对应非空原形候选数组，首项与 `aliases` 的目标一致。
+- v0.3.2 另含 `"constructor": []` 作为旧版 JavaScript 读取器的兼容项。该键没有动词候选，不计入 17,436 个动词词形。统计动词关系时只计非空数组。新读取器应只查询对象自有属性，或使用 Map。
 - `lemma` 为 `entries.word`；`types` 中 `p` 表示过去式、`d` 表示过去分词、`i` 表示现在分词。
 - 同一词形可有多个类型或原形候选，各类型计数可能重叠。
 - 当前收录 17,436 个词形，其中 8,812 个带过去分词类型、8,523 个带现在分词类型。
@@ -89,7 +90,9 @@ UTF-8，无 BOM，逗号分隔，CRLF 记录分隔。数据字段用双引号包
 | `v0.2.0.json` | v0.2.0 分义修订的条数、范围和两个版本的数据库哈希 |
 | `translations-vs-v0.2.0.jsonl.gz` | v0.3.0 新增和修订的词头，包含 `word`、`category`、`before` 和 `after`，前后为释义原文，新增条目的旧值为 null |
 | `aliases-vs-v0.2.0.jsonl.gz` | 新增的 7,181 条单目标别名 |
-| `v0.3.0.json` | 版本间变化、词形关系计数及数据库摘要 |
+| `v0.3.0.json` | v0.3.0 版本间变化、词形关系计数及数据库摘要 |
+| `translations-vs-v0.3.0.jsonl.gz` | 本版与 v0.3.0 的释义对照，字段为 `word`、`category`、`before`、`after` |
+| `v0.3.2.json` | 当前版本摘要、三条复数关联更正的移除和加入记录、文件哈希 |
 
 v0.3.0 对照表的 `category` 中，`split` 表示按规则分义，`review` 表示定向校订或补录，`plural-phrase` 表示新增复数词组。全部类型关系随 `data/word_forms.csv` 分发。
 

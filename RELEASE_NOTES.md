@@ -1,19 +1,18 @@
-## 词形还原与分义修订
+下载 **ecdict-revised-v0.3.2.zip** 并解压，直接使用 `data/ecdict.sqlite`。查词程序需要动词词形时，请同时更新同目录下的 `verb-inflections.json`。
 
-现在可以按词性查询原形。例如，`happily` 对应 `happy`，`running` 对应 `run`。`leaves` 同时保留名词单数 `leaf` 和动词原形 `leave`。
+与 v0.3.0 相比，14,573 个词头的中文释义有修订。保留全部词头、音标和别名，校正 3 条复数原形关系。词库结构未变。
 
-- `balloon flowers` 可直接查到“桔梗”，并关联单数 `balloon flower`。
-- `smash` 的撞击声、猛击、扣球、破产等含义分行展示，近义表达保留在同一行。
-- 相对 v0.2.0，修订 18,907 个已有词头，新增 60,525 个词头，其中 60,506 个是名词词组复数。
+| 查询 | 更新后的释义 |
+| --- | --- |
+| `bicker` | 区分斗嘴、溪水潺潺而流、火光闪烁、口角和流水声，共 5 项 |
+| `shotgun` | 霰弹枪、副驾驶座、被迫的等用法分为 10 项 |
+| `proactive` | 区分主动行事、提前采取措施和心理学中的前摄作用 |
+| `batter` | 区分击球员、面糊、连续猛击等意思 |
+| `attaches` | 动词用法与名词复数“使馆随员”分开 |
+| `constructor` | 区分建造者、造船技师及计算机领域的用法，兼容旧版查词程序 |
 
-全库现有 **819,022 个词头**、64,828 条别名和 125,767 条带类型的词形关系。经过全库自动筛查及重点校订，部分词义或词形仍可能有误。
+三个复数词形 cardines、limites 和 pedes 现在分别指向 cardo、limes 和 pes。17,436 个动词词形保留，JSON 另含一个兼容旧版读取器的空数组。
 
-## 下载与兼容性
+SQLite 完整性、CSV 重建、全库查词及 6 项工具测试均已通过。自动筛查和重点校订仍可能遗漏个别用法。
 
-下载下方 **ecdict-revised-v0.3.0.zip** 并解压。SQLite、三张表的 CSV、动词词形 JSON、逐词前后对照和许可都在压缩包内。
-
-原有 `entries`、`aliases` 表和 `verb-inflections.json` 继续可用。新增 `word_forms` 表及 `word_forms.csv`。如要从 CSV 重建，请使用随包附带的新脚本。
-
-SQLite 完整性及 CSV 往返测试通过。[数据格式与用法](https://github.com/sliuhaob/ecdict-revised/blob/v0.3.0/SCHEMA.md) · [校验结果](https://github.com/sliuhaob/ecdict-revised/blob/v0.3.0/VALIDATION.json)
-
-发布附件中的 SHA256SUMS 用于核对 ZIP。解压后的 SHA256SUMS 用于核对包内文件。
+[逐词对照](https://github.com/sliuhaob/ecdict-revised/blob/v0.3.2/changes/translations-vs-v0.3.0.jsonl.gz) · [数据格式](https://github.com/sliuhaob/ecdict-revised/blob/v0.3.2/SCHEMA.md) · [验证记录](https://github.com/sliuhaob/ecdict-revised/blob/v0.3.2/VALIDATION.json)

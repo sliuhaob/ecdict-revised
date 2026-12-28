@@ -1,15 +1,15 @@
 {
-  "datasetVersion": "0.3.0",
-  "preparedOn": "2026-12-20",
+  "datasetVersion": "0.3.2",
+  "preparedOn": "2026-12-28",
   "runtime": {
     "node": "v26.2.0"
   },
   "database": {
-    "sha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
+    "sha256": "c967057cde3a616b9870957b10e0cc8be3b9b5605ddf4fd8f7f39df5964e7832",
     "tables": {
       "entries": {
         "rows": 819022,
-        "logicalSha256": "d7c1e210025224965845ae454287c5b8d8810556cd98d26564b1715097459232"
+        "logicalSha256": "609b21e47c9992467ae0f472cd55efee91849ad59acc99ad70be1edaa9e6b71e"
       },
       "aliases": {
         "rows": 64828,
@@ -17,7 +17,7 @@
       },
       "word_forms": {
         "rows": 125767,
-        "logicalSha256": "9b962a1fc3c65738848583ae6eb779fa4d554e5acc24f91214bdb868d0aa0796"
+        "logicalSha256": "2f50e69ea0a0d130c5439fe22e6bc9f078cb03b20f7fc896f9c34c01f8f9787d"
       }
     },
     "integrity": [
@@ -49,18 +49,21 @@
       "commonEntries": 745031,
       "added": 73991,
       "absentFromCurrent": 25580,
-      "contentRevised": 125828,
-      "translationRevised": 125828,
+      "contentRevised": 135447,
+      "translationRevised": 135447,
       "phoneticRevised": 0,
-      "formattingOnly": 113197,
-      "byteIdenticalCommonEntries": 506006,
+      "formattingOnly": 112606,
+      "byteIdenticalCommonEntries": 496978,
       "netEntries": 48411
     }
   },
   "verbInflections": {
     "file": "verb-inflections.json",
-    "sha256": "5bc7679318280f0794568cfa1ad9f51dbd8fcdf280a1bb06dc093120fd1520ea",
+    "sha256": "57cabe96d75a6b7fadcc191ccb8adc359d8c925176c574138e75bfde6263ee39",
     "forms": 17436,
+    "nonVerbKeys": [
+      "constructor"
+    ],
     "pastTenses": 8788,
     "pastParticiples": 8812,
     "presentParticiples": 8523,
@@ -68,20 +71,20 @@
     "valid": true
   },
   "versionComparison": {
-    "version": "0.3.0",
-    "previousVersion": "0.2.0",
-    "releasedOn": "2026-12-20",
-    "previousDatabaseSha256": "60d4fef76afd9f6c66ef0b9e015aed702e827d1b0c7eab3d87e672236f5b52d1",
-    "currentDatabaseSha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
+    "version": "0.3.2",
+    "previousVersion": "0.3.0",
+    "releasedOn": "2026-12-28",
+    "previousDatabaseSha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
+    "currentDatabaseSha256": "c967057cde3a616b9870957b10e0cc8be3b9b5605ddf4fd8f7f39df5964e7832",
     "entries": 819022,
-    "existingEntriesScreened": 758497,
-    "translationsChanged": 18907,
-    "newEntries": 60525,
-    "pluralPhrasesAdded": 60506,
+    "existingEntriesScreened": 819022,
+    "translationsChanged": 14573,
+    "newEntries": 0,
+    "pluralPhrasesAdded": 0,
     "entriesRemoved": 0,
     "oldPhoneticsChanged": 0,
     "aliases": 64828,
-    "aliasesAdded": 7181,
+    "aliasesAdded": 0,
     "oldAliasesChanged": 0,
     "wordForms": 125767,
     "distinctForms": 121436,
@@ -91,22 +94,60 @@
       "plural": 102919,
       "third": 7870
     },
-    "schemaChanged": true,
-    "addedTable": "word_forms",
-    "differenceFile": "changes/translations-vs-v0.2.0.jsonl.gz",
-    "aliasesFile": "changes/aliases-vs-v0.2.0.jsonl.gz"
+    "schemaChanged": false,
+    "differenceFile": "changes/translations-vs-v0.3.0.jsonl.gz",
+    "wordFormCorrections": [
+      {
+        "action": "remove",
+        "form": "cardines",
+        "lemma": "cardine",
+        "kind": "plural"
+      },
+      {
+        "action": "remove",
+        "form": "limites",
+        "lemma": "limite",
+        "kind": "plural"
+      },
+      {
+        "action": "remove",
+        "form": "pedes",
+        "lemma": "pede",
+        "kind": "plural"
+      },
+      {
+        "action": "add",
+        "form": "cardines",
+        "lemma": "cardo",
+        "kind": "plural"
+      },
+      {
+        "action": "add",
+        "form": "limites",
+        "lemma": "limes",
+        "kind": "plural"
+      },
+      {
+        "action": "add",
+        "form": "pedes",
+        "lemma": "pes",
+        "kind": "plural"
+      }
+    ],
+    "nonVerbKeys": [
+      "constructor"
+    ],
+    "verbInflectionsSha256": "57cabe96d75a6b7fadcc191ccb8adc359d8c925176c574138e75bfde6263ee39"
   },
   "semanticAccuracyCertified": false,
   "lookupChecks": {
+    "checked": 819022,
+    "totalLines": 1008120,
     "verified": 125767,
     "legacyForms": 17436,
-    "checked": 79432,
-    "totalLines": 988597,
+    "empty": 0,
     "missingLinks": 0,
     "changedMismatches": 0,
-    "missingLegacy": 0,
-    "errors": [],
-    "discrepancies": [],
-    "wrong": []
+    "missingLegacy": 0
   }
 }

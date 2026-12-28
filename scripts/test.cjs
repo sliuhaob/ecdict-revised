@@ -81,6 +81,14 @@ test('verb metadata validates type codes, lemma targets and primary alias consis
     const save = () => fs.writeFileSync(file, JSON.stringify(data));
     save(); const report = inspectInflections(db, file);
     assert.equal(report.forms, 1); assert.equal(report.pastParticiples, 1); assert.equal(report.pastTenses, 1);
+    data.forms.constructor = []; save();
+    assert.throws(() => inspectInflections(db, file), /Invalid verb form/);
+    db.prepare('INSERT INTO entries VALUES (?,?,?)').run('constructor', '', 'n. 建造者');
+    assert.deepEqual(inspectInflections(db, file).nonVerbKeys, ['constructor']);
+    assert.equal(inspectInflections(db, file).forms, 1);
+    data.forms.atone = []; save();
+    assert.throws(() => inspectInflections(db, file), /Invalid verb form/);
+    delete data.forms.atone;
     data.forms.atoned[0].types = ['x']; save(); assert.throws(() => inspectInflections(db, file), /Invalid lemma/);
     data.forms.atoned[0].types = ['d']; data.forms.atoned[0].lemma = 'aton'; save();
     assert.throws(() => inspectInflections(db, file), /Invalid lemma/);

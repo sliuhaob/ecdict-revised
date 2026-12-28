@@ -1,6 +1,6 @@
 {
   "sourceCsvSha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf",
-  "currentDatabaseSha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
+  "currentDatabaseSha256": "c967057cde3a616b9870957b10e0cc8be3b9b5605ddf4fd8f7f39df5964e7832",
   "comparedFields": [
     "word",
     "phonetic",
@@ -26,11 +26,11 @@
     "commonEntries": 745031,
     "added": 73991,
     "absentFromCurrent": 25580,
-    "contentRevised": 125828,
-    "translationRevised": 125828,
+    "contentRevised": 135447,
+    "translationRevised": 135447,
     "phoneticRevised": 0,
-    "formattingOnly": 113197,
-    "byteIdenticalCommonEntries": 506006,
+    "formattingOnly": 112606,
+    "byteIdenticalCommonEntries": 496978,
     "netEntries": 48411
   },
   "caveat": "Absence includes import scope differences and later removals; not all absences are editorial deletions. Content revision counts are text differences, not accuracy certification."

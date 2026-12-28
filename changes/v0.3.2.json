@@ -1,0 +1,69 @@
+{
+  "version": "0.3.2",
+  "previousVersion": "0.3.0",
+  "releasedOn": "2026-12-28",
+  "previousDatabaseSha256": "dcc30ecc3c4b40762f215401aaa9db2fc565e9722935f2a921f423c991ee2003",
+  "currentDatabaseSha256": "c967057cde3a616b9870957b10e0cc8be3b9b5605ddf4fd8f7f39df5964e7832",
+  "entries": 819022,
+  "existingEntriesScreened": 819022,
+  "translationsChanged": 14573,
+  "newEntries": 0,
+  "pluralPhrasesAdded": 0,
+  "entriesRemoved": 0,
+  "oldPhoneticsChanged": 0,
+  "aliases": 64828,
+  "aliasesAdded": 0,
+  "oldAliasesChanged": 0,
+  "wordForms": 125767,
+  "distinctForms": 121436,
+  "kinds": {
+    "adverb": 5672,
+    "ing": 9306,
+    "plural": 102919,
+    "third": 7870
+  },
+  "schemaChanged": false,
+  "differenceFile": "changes/translations-vs-v0.3.0.jsonl.gz",
+  "wordFormCorrections": [
+    {
+      "action": "remove",
+      "form": "cardines",
+      "lemma": "cardine",
+      "kind": "plural"
+    },
+    {
+      "action": "remove",
+      "form": "limites",
+      "lemma": "limite",
+      "kind": "plural"
+    },
+    {
+      "action": "remove",
+      "form": "pedes",
+      "lemma": "pede",
+      "kind": "plural"
+    },
+    {
+      "action": "add",
+      "form": "cardines",
+      "lemma": "cardo",
+      "kind": "plural"
+    },
+    {
+      "action": "add",
+      "form": "limites",
+      "lemma": "limes",
+      "kind": "plural"
+    },
+    {
+      "action": "add",
+      "form": "pedes",
+      "lemma": "pes",
+      "kind": "plural"
+    }
+  ],
+  "nonVerbKeys": [
+    "constructor"
+  ],
+  "verbInflectionsSha256": "57cabe96d75a6b7fadcc191ccb8adc359d8c925176c574138e75bfde6263ee39"
+}

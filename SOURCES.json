@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
-  "datasetVersion": "0.3.0",
-  "preparedOn": "2026-12-20",
+  "datasetVersion": "0.3.2",
+  "preparedOn": "2026-12-28",
   "base": {
     "name": "ECDICT",
     "repository": "https://github.com/skywind3000/ECDICT",
@@ -64,6 +64,16 @@
       "licenseFile": "licenses/LEMMINFLECT-LICENSE.txt",
       "use": "Inflection lookup data for building grammatical relations",
       "wheelSha256": "d307475e294b235331aa22067f7de4fd3af2764ccc2db6abd81d5e5b0f39f31a"
+    },
+    {
+      "name": "BAAI/bge-small-zh-v1.5",
+      "url": "https://huggingface.co/BAAI/bge-small-zh-v1.5",
+      "use": "Local triage of related Chinese glosses. Model weights are not distributed."
+    },
+    {
+      "name": "Qwen3-4B-Instruct-2507",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "use": "Local triage of possible merged senses. Model weights are not distributed."
     }
   ],
   "indexes": {
@@ -97,7 +107,10 @@
     "file": "data/verb-inflections.json",
     "source": "Pinned ECDICT exchange fields, explicit entry form notes and retained aliases",
     "upstreamCommit": "82c9872576b23118d7c42e920c11beb77f510ae2",
-    "upstreamFileSha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf"
+    "upstreamFileSha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf",
+    "nonVerbKeys": [
+      "constructor"
+    ]
   },
   "wordForms": {
     "sources": [
@@ -107,6 +120,16 @@
       "existing entry annotations and scoped spelling rules"
     ],
     "wordnetArchiveSha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
-    "versionSummary": "changes/v0.3.0.json"
+    "versionSummary": "changes/v0.3.2.json"
+  },
+  "selectedConsultationsV032": {
+    "bicker": [
+      "https://ahdictionary.com/word/search.html?q=bicker",
+      "https://www.dictionary.com/browse/bicker",
+      "https://isdict.com/word/bicker"
+    ],
+    "fortes": [
+      "https://www.collinsdictionary.com/dictionary/english/fortes"
+    ]
   }
 }

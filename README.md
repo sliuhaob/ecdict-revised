@@ -4,19 +4,22 @@
 
 采用 AI 辅助修订，重点处理误译、乱码、错别字、词性和词形说明，并拆分混写义项。
 
-**v0.3.0** · 2026-12-20 · [下载完整词库](https://github.com/sliuhaob/ecdict-revised/releases/download/v0.3.0/ecdict-revised-v0.3.0.zip) · [版本说明和校验值](https://github.com/sliuhaob/ecdict-revised/releases/tag/v0.3.0)
+**v0.3.2** · 2026-12-28 · [下载完整词库](https://github.com/sliuhaob/ecdict-revised/releases/download/v0.3.2/ecdict-revised-v0.3.2.zip) · [版本说明和校验值](https://github.com/sliuhaob/ecdict-revised/releases/tag/v0.3.2)
 
 ## 本版更新
 
-| 查询 | 可查看的词条 |
-| --- | --- |
-| `happily`、`gently` | 原词及对应形容词 `happy`、`gentle` |
-| `balloon flowers` | 桔梗，单数为 `balloon flower` |
-| `leaves` | 名词单数 `leaf` 和动词原形 `leave` |
-| `running`、`lying` | 保留原有释义，也可查 `run`、`lie` |
-| `smash` | 打碎、撞击声、猛击、扣球、破产等意思分行，近义表达同列 |
+与 v0.3.0 相比，14,573 个词头的中文释义有修订。保留全部词头、音标和别名，校正 3 条复数原形关系。词库结构未变。
 
-相对 v0.2.0，修订 18,907 个已有词头，新增 60,525 个词头，其中 60,506 个是名词词组复数。原有词头、音标和别名均保留。[逐词前后对照](changes/translations-vs-v0.2.0.jsonl.gz) · [新增别名](changes/aliases-vs-v0.2.0.jsonl.gz)
+| 查询 | 更新后的释义 |
+| --- | --- |
+| `bicker` | 区分斗嘴、溪水潺潺而流、火光闪烁、口角和流水声，共 5 项 |
+| `shotgun` | 霰弹枪、副驾驶座、被迫的等用法分为 10 项 |
+| `proactive` | 区分主动行事、提前采取措施和心理学中的前摄作用 |
+| `batter` | 区分击球员、面糊、连续猛击等意思 |
+| `attaches` | 动词用法与名词复数“使馆随员”分开 |
+| `constructor` | 区分建造者、造船技师及计算机领域的用法，兼容旧版查词程序 |
+
+[逐词前后对照](changes/translations-vs-v0.3.0.jsonl.gz) · [词形修订与版本摘要](changes/v0.3.2.json)
 
 ## 数据概况
 
@@ -27,7 +30,7 @@
 | 带类型的词形关系 | 125,767 |
 | 保留的动词词形记录 | 17,436 |
 | ECDICT 原版词条 | 770,611 |
-| 与原版共有且释义有修订的词头 | 125,828 |
+| 与原版共有且释义有修订的词头 | 135,447 |
 | 相对原版新增词头 | 73,991 |
 | 原版未保留的词头 | 25,580 |
 
@@ -35,7 +38,7 @@
 
 ## 使用
 
-解压 [v0.3.0 数据包](https://github.com/sliuhaob/ecdict-revised/releases/download/v0.3.0/ecdict-revised-v0.3.0.zip) 后，直接查询 `data/ecdict.sqlite`。SQLite 保留 `entries` 和 `aliases` 两张表，增加 `word_forms` 表，允许同一词形对应多个原形和词性。查询时保留原词条并展示全部匹配项。
+解压 [v0.3.2 数据包](https://github.com/sliuhaob/ecdict-revised/releases/download/v0.3.2/ecdict-revised-v0.3.2.zip) 后，直接查询 `data/ecdict.sqlite`。SQLite 保留 `entries` 和 `aliases` 两张表，增加 `word_forms` 表，允许同一词形对应多个原形和词性。查询时保留原词条并展示全部匹配项。
 
 ~~~sql
 SELECT f.kind, e.word, e.translation

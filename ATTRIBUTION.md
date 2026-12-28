@@ -18,6 +18,10 @@
 
 部分条目还参考过 Oxford、Longman、Cambridge、Merriam-Webster、Collins，以及政府、大学和专业机构资料。相关来源保留各自权利，本项目为独立编辑成果。
 
+## v0.3.2 辅助资料
+
+[BAAI 的中文向量模型](https://huggingface.co/BAAI/bge-small-zh-v1.5)和[通义千问 Qwen3](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)用于本地筛查。发行包不含模型权重。bicker 等词的部分查证链接列在 [SOURCES.json](SOURCES.json)。这些链接仅涉及指定词条，无法覆盖每一条释义。
+
 ## v0.3.0 辅助数据
 
 - [Chinese Open WordNet](https://bond-lab.github.io/cow/)，Francis Bond、Shan Wang，2013–2014。利用中文同义关系辅助分义。[许可](licenses/COW-LICENSE.txt)
